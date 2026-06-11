@@ -1,0 +1,818 @@
+/**
+ * Swiss Pencil Style
+ *
+ * Концепция: "Строгий расчёт, выполненный человеческой рукой"
+ * Swiss International Style + инженерный карандашный набросок
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@400;500;600&display=swap');
+
+/* === CSS Variables === */
+:root {
+  /* Graphite pencil tones — мягкий графит вместо чёрного */
+  --pencil-dark: #2D2D2D;
+  --pencil-mid: #5C5C5C;
+  --pencil-light: #9B9B9B;
+  --pencil-stroke: #3D3D3D;
+  --pencil-faint: #B8B8B8;
+
+  /* Paper tones — тёплая бумага для чертежей */
+  --paper-white: #FAFAF8;
+  --paper-cream: #F5F4F0;
+  --paper-shadow: #EBEBEA;
+  --paper-lines: #E8E8E5;
+
+  /* Accents */
+  --accent-terracotta: #C84B31;
+  --accent-blue: #3D5A80;
+  --accent-green: #4A7C59;
+  --accent-amber: #D4A84B;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+  --font-hand: 'Caveat', cursive;
+
+  /* Spacing — сетка 8px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Border radius */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+}
+
+/* === Base Styles === */
+.swiss-pencil {
+  font-family: var(--font-sans);
+  background-color: var(--paper-white);
+  color: var(--pencil-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* === Paper Background with Grid Lines === */
+.swiss-pencil-paper {
+  background-color: var(--paper-white);
+  background-image:
+    /* Subtle горизонтальные линии как на бумаге для чертежей */
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 31px,
+      rgba(0, 0, 0, 0.015) 31px,
+      rgba(0, 0, 0, 0.015) 32px
+    );
+  min-height: 100vh;
+}
+
+/* === Typography === */
+.swiss-pencil h1, .swiss-pencil h2, .swiss-pencil h3, .swiss-pencil h4 {
+  font-weight: 600;
+  color: var(--pencil-dark);
+  letter-spacing: -0.02em;
+}
+
+.swiss-pencil h1 {
+  font-size: 1.875rem;
+  line-height: 1.2;
+  margin-bottom: var(--space-6);
+}
+
+.swiss-pencil h2 {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-4);
+}
+
+.swiss-pencil h3 {
+  font-size: 1rem;
+  margin-bottom: var(--space-2);
+}
+
+.swiss-pencil-subtitle {
+  font-size: 0.875rem;
+  color: var(--pencil-light);
+  margin-bottom: var(--space-6);
+}
+
+/* Handwritten annotations */
+.swiss-pencil-annotation {
+  font-family: var(--font-hand);
+  font-size: 0.875rem;
+  color: var(--pencil-faint);
+  font-style: italic;
+}
+
+/* === Cards — карандашные рамки === */
+.swiss-pencil-card {
+  background: var(--paper-cream);
+  border: 1.5px solid var(--pencil-stroke);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  position: relative;
+
+  /* Мягкая многослойная тень — как карандашный штрих */
+  box-shadow:
+    2px 3px 0 var(--paper-shadow),
+    4px 6px 0 rgba(0, 0, 0, 0.03),
+    6px 12px 16px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+}
+
+.swiss-pencil-card:hover {
+  box-shadow:
+    3px 4px 0 var(--paper-shadow),
+    5px 8px 0 rgba(0, 0, 0, 0.04),
+    8px 16px 24px rgba(0, 0, 0, 0.08);
+  transform: translate(-1px, -1px);
+}
+
+/* Card header with pencil underline */
+.swiss-pencil-card-header {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--pencil-dark);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--paper-lines);
+  position: relative;
+}
+
+/* Hand-drawn underline effect */
+.swiss-pencil-card-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--pencil-stroke) 0%,
+    var(--pencil-mid) 20%,
+    var(--pencil-stroke) 40%,
+    var(--pencil-light) 60%,
+    var(--pencil-stroke) 80%,
+    var(--pencil-mid) 100%
+  );
+  opacity: 0.6;
+}
+
+/* === Buttons === */
+.swiss-pencil-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  border: 1.5px solid var(--pencil-stroke);
+  border-radius: var(--radius-md);
+  background: var(--paper-white);
+  color: var(--pencil-dark);
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  /* Начальная тень — как лёгкий штрих */
+  box-shadow: 2px 2px 0 var(--paper-shadow);
+}
+
+.swiss-pencil-btn:hover {
+  background: var(--paper-cream);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--paper-shadow);
+}
+
+.swiss-pencil-btn:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+.swiss-pencil-btn-primary {
+  background: var(--pencil-dark);
+  color: var(--paper-white);
+  border-color: var(--pencil-dark);
+}
+
+.swiss-pencil-btn-primary:hover {
+  background: #1a1a1a;
+}
+
+.swiss-pencil-btn-accent {
+  background: var(--accent-terracotta);
+  color: white;
+  border-color: var(--accent-terracotta);
+}
+
+.swiss-pencil-btn-accent:hover {
+  background: #b33f27;
+}
+
+/* === Inputs === */
+.swiss-pencil-input {
+  width: 700px;
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  border: 1.5px solid var(--pencil-light);
+  border-radius: var(--radius-md);
+  background: var(--paper-white);
+  color: var(--pencil-dark);
+  transition: all 0.15s ease;
+  box-sizing: border-box;
+}
+
+.swiss-pencil-input:focus {
+  outline: none;
+  border-color: var(--pencil-stroke);
+  box-shadow: 2px 2px 0 var(--paper-shadow);
+}
+
+.swiss-pencil-input::placeholder {
+  color: var(--pencil-faint);
+  font-style: italic;
+}
+
+/* Label */
+.swiss-pencil-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--pencil-mid);
+  margin-bottom: var(--space-2);
+}
+
+.swiss-pencil-label-unit {
+  color: var(--pencil-faint);
+  font-weight: 400;
+}
+
+/* Select */
+.swiss-pencil-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235C5C5C' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-3) center;
+  padding-right: var(--space-8);
+}
+
+/* === Checkbox === */
+.swiss-pencil-checkbox {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--pencil-light);
+  border-radius: var(--radius-sm);
+  background: var(--paper-white);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.swiss-pencil-checkbox:checked {
+  background: var(--pencil-dark);
+  border-color: var(--pencil-dark);
+}
+
+.swiss-pencil-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 6px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* === Divider — линия как проведённая карандашом === */
+.swiss-pencil-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--pencil-faint) 10%,
+    var(--pencil-stroke) 50%,
+    var(--pencil-faint) 90%,
+    transparent 100%
+  );
+  margin: var(--space-6) 0;
+}
+
+/* === Type Selector Cards === */
+.swiss-pencil-type-card {
+  background: var(--paper-white);
+  border: 1.5px solid var(--pencil-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.swiss-pencil-type-card:hover {
+  border-color: var(--pencil-stroke);
+  box-shadow: 4px 4px 0 var(--paper-shadow);
+  transform: translate(-2px, -2px);
+}
+
+.swiss-pencil-type-card-selected {
+  border-color: var(--pencil-dark);
+  background: var(--paper-cream);
+}
+
+.swiss-pencil-type-card-selected::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--pencil-dark);
+}
+
+/* Icon container */
+.swiss-pencil-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-4);
+  border: 1px solid var(--paper-lines);
+}
+
+.swiss-pencil-icon-building {
+  background: linear-gradient(135deg, var(--paper-cream) 0%, var(--paper-shadow) 100%);
+  color: var(--accent-blue);
+}
+
+.swiss-pencil-icon-home {
+  background: linear-gradient(135deg, #FEF3E8 0%, #FDE4CD 100%);
+  color: var(--accent-terracotta);
+}
+
+/* === Badges & Tags === */
+.swiss-pencil-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  background: var(--paper-shadow);
+  color: var(--pencil-mid);
+}
+
+.swiss-pencil-badge-area {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--accent-blue);
+}
+
+/* === Error State === */
+.swiss-pencil-error {
+  background: #FEF2F0;
+  border: 1px solid #E8A090;
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.875rem;
+  color: var(--accent-terracotta);
+}
+
+/* === Loading Spinner === */
+.swiss-pencil-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--paper-shadow);
+  border-top-color: var(--pencil-dark);
+  border-radius: 50%;
+  animation: swiss-pencil-spin 0.8s linear infinite;
+}
+
+@keyframes swiss-pencil-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* === Data Display === */
+.swiss-pencil-data {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--pencil-dark);
+}
+
+.swiss-pencil-data-value {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.swiss-pencil-data-unit {
+  font-size: 0.875rem;
+  color: var(--pencil-mid);
+  font-weight: 400;
+}
+
+/* === Project Card === */
+.swiss-pencil-project-card {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.swiss-pencil-project-card:hover {
+  transform: translate(-2px, -2px);
+}
+
+.swiss-pencil-project-card-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.swiss-pencil-project-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.swiss-pencil-project-link {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--pencil-dark);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.swiss-pencil-project-link:hover {
+  color: var(--accent-blue);
+}
+
+.swiss-pencil-project-card-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.swiss-pencil-project-card:hover .swiss-pencil-project-card-actions {
+  opacity: 1;
+}
+
+/* === Section Header === */
+.swiss-pencil-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+}
+
+.swiss-pencil-section-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--pencil-dark);
+}
+
+/* === Building Card === */
+.swiss-pencil-building-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--paper-lines);
+}
+
+.swiss-pencil-building-form {
+  padding: var(--space-4) var(--space-6);
+  background: var(--paper-shadow);
+  border-bottom: 1px solid var(--paper-lines);
+}
+
+/* === Floor Card === */
+.swiss-pencil-floor-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper-white);
+  border: 1px solid var(--pencil-light);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--pencil-dark);
+  transition: all 0.15s ease;
+}
+
+.swiss-pencil-floor-card:hover {
+  border-color: var(--pencil-stroke);
+  box-shadow: 2px 2px 0 var(--paper-shadow);
+  transform: translate(-1px, -1px);
+}
+
+.swiss-pencil-floor-card:hover .swiss-pencil-icon-btn {
+  opacity: 1 !important;
+}
+
+/* === Link === */
+.swiss-pencil-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent-blue);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.swiss-pencil-link:hover {
+  color: var(--pencil-dark);
+}
+
+/* === Badge Variants === */
+.swiss-pencil-badge-apartment {
+  background: linear-gradient(135deg, #E8F0F8 0%, #D4E2F0 100%);
+  color: var(--accent-blue);
+}
+
+.swiss-pencil-badge-house {
+  background: linear-gradient(135deg, #FEF3E8 0%, #FDE4CD 100%);
+  color: var(--accent-terracotta);
+}
+
+/* === Results Button === */
+.swiss-pencil-btn-results {
+  background: linear-gradient(135deg, #E8F5ED 0%, #D4EDE0 100%);
+  color: var(--accent-green);
+  border-color: var(--accent-green);
+}
+
+.swiss-pencil-btn-results:hover {
+  background: var(--accent-green);
+  color: white;
+}
+
+/* === Icon Button === */
+.swiss-pencil-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--pencil-light);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.swiss-pencil-icon-btn:hover {
+  background: var(--paper-shadow);
+  color: var(--pencil-dark);
+}
+
+.swiss-pencil-icon-btn-danger:hover {
+  background: #FEF2F0;
+  color: var(--accent-terracotta);
+}
+
+/* === Animations === */
+@keyframes swiss-pencil-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* === Grid === */
+.swiss-pencil-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* === Grid 2 columns === */
+.swiss-pencil-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 768px) {
+  .swiss-pencil-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === Flex utilities === */
+.swiss-pencil-flex {
+  display: flex;
+}
+
+.swiss-pencil-flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.swiss-pencil-items-center {
+  align-items: center;
+}
+
+.swiss-pencil-justify-between {
+  justify-content: space-between;
+}
+
+.swiss-pencil-gap-2 {
+  gap: var(--space-2);
+}
+
+.swiss-pencil-gap-4 {
+  gap: var(--space-4);
+}
+
+/* === Container === */
+.swiss-pencil-container {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-4);
+}
+
+/* === Back Link === */
+.swiss-pencil-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.875rem;
+  color: var(--pencil-light);
+  cursor: pointer;
+  transition: color 0.15s ease;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: var(--space-4);
+}
+
+.swiss-pencil-back:hover {
+  color: var(--pencil-dark);
+}
+
+/* === Progress Indicator === */
+.swiss-pencil-step {
+  font-size: 0.75rem;
+  color: var(--pencil-faint);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-2);
+}
+
+/* === Hint Text === */
+.swiss-pencil-hint {
+  font-size: 0.75rem;
+  color: var(--pencil-faint);
+  font-family: var(--font-hand);
+  margin-top: var(--space-1);
+}
+
+/* === Selection Arrow === */
+.swiss-pencil-select-arrow {
+  color: var(--pencil-light);
+  transition: transform 0.15s ease;
+}
+
+.swiss-pencil-type-card:hover .swiss-pencil-select-arrow {
+  transform: translateX(4px);
+  color: var(--pencil-dark);
+}
+
+/* === Hover effect on type cards === */
+.swiss-pencil-type-card-action {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--accent-blue);
+  margin-top: var(--space-4);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.swiss-pencil-type-card:hover .swiss-pencil-type-card-action {
+  opacity: 1;
+}
+
+/* === Form field group === */
+.swiss-pencil-field {
+  margin-bottom: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* === Header === */
+.swiss-pencil-header {
+  background: var(--paper-white);
+  border-bottom: 1px solid var(--paper-lines);
+  padding: var(--space-4) 0;
+}
+
+.swiss-pencil-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.swiss-pencil-logo {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  text-decoration: none;
+}
+
+.swiss-pencil-logo-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--pencil-dark);
+  letter-spacing: -0.02em;
+}
+
+.swiss-pencil-logo-tag {
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: var(--pencil-light);
+  letter-spacing: -0.01em;
+}
+
+.swiss-pencil-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.swiss-pencil-nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--pencil-mid);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: all 0.15s ease;
+}
+
+.swiss-pencil-nav-item:hover {
+  background: var(--paper-shadow);
+  color: var(--pencil-dark);
+}
+
+.swiss-pencil-nav-item-active {
+  background: var(--paper-shadow);
+  color: var(--pencil-dark);
+}
+
+/* === Page Header === */
+.swiss-pencil-page-header {
+  margin-bottom: var(--space-8);
+}
+
+.swiss-pencil-page-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--pencil-dark);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-2);
+}
+
+.swiss-pencil-page-subtitle {
+  font-size: 0.9375rem;
+  color: var(--pencil-light);
+}
+
+/* === Page Header (complex) === */
+.swiss-pencil-page-header-complex {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-8);
+}
+
+.swiss-pencil-page-header-complex-left {
+  flex: 1;
+}
+
+.swiss-pencil-page-header-complex-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}

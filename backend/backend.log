@@ -1,0 +1,10 @@
+INFO:     Will watch for changes in these directories: ['C:\\AI prj\\electra-design\\backend']
+INFO:     Uvicorn running on http://127.0.0.1:8003 (Press CTRL+C to quit)
+INFO:     Started reloader process [61220] using WatchFiles
+ERROR:    Error loading ASGI app. Could not import module "main".
+WARNING:  WatchFiles detected changes in 'app\services\electrical_calculator.py'. Reloading...
+ERROR:    Error loading ASGI app. Could not import module "main".
+WARNING:  WatchFiles detected changes in 'app\export\html_report_generator.py'. Reloading...
+ERROR:    Error loading ASGI app. Could not import module "main".
+WARNING:  WatchFiles detected changes in 'app\api\v1\export.py'. Reloading...
+ERROR:    Error loading ASGI app. Could not import module "main".
